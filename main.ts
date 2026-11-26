@@ -9,6 +9,12 @@ import { join } from "node:path";
 const LINE =
   "Shredder, c. 1994, steel teeth. Confessional of the paper age; sins fed in whole emerged as confetti, absolved and unreadable. Donated by Legal.";
 
+// The gate is 1-180 chars: refuse to write a line that would fail it,
+// so a typo in the placard can never ship as an invalid entry.
+if (LINE.length < 1 || LINE.length > 180) {
+  throw new Error(`placard line is ${LINE.length} chars, outside the 1-180 gate`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
